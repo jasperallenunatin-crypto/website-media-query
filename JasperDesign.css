@@ -1,0 +1,160 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ecdef0, #bcdcf3);
+  color: #2a2a2a;
+}
+
+/* MAIN GRID */
+.container {
+  display: grid;
+  grid-template-columns: 1fr 3fr; 
+  gap: 20px;
+  padding: 25px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* HEADER & FOOTER */
+.header,
+.footer {
+  grid-column-start: 1;
+  grid-column-end: 3;
+  background: linear-gradient(135deg, #ff6f91, #845ec2);
+  color: white;
+  text-align: center;
+  padding: 30px;
+  border-radius: 12px;
+}
+
+.header h1 {
+  margin-bottom: 10px;
+}
+
+/* SIDEBAR */
+.sidebar {
+  grid-column: 1 / 2;
+  background: linear-gradient(135deg, #ff6f91, #845ec2);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.sidebar h3 {
+  margin-bottom: 25px;
+  color: #1f6f54;
+  text-align: center;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  background: rgba(255, 255, 255, 0.7);
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* MAIN CONTENT */
+.content {
+  grid-column: 2 / 3;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  background: linear-gradient(135deg, #ff6f91, #845ec2);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.book-item {
+  background: white;
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.book-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.18);
+}
+
+.book-title {
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #4d2c91;
+}
+
+.content img {
+  width: 100%;
+  border-radius: 8px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+/* FOOTER */
+.footer p {
+  margin-top: 8px;
+}
+
+/* MOBILE PHONES */
+@media screen and (max-width: 600px){
+
+  .container{
+  grid-template-columns: 1fr;
+  }
+  
+  .sidebar{
+  grid-column: 1 / 2;
+  }
+  
+  .content{
+  grid-column: 1 / 2;
+  grid-template-columns: 1fr;
+  }
+  
+  }
+  
+  
+  /* TABLET */
+  @media screen and (min-width: 601px) and (max-width: 1024px){
+  
+  .container{
+  grid-template-columns: 1fr;
+  }
+  
+  .sidebar{
+  grid-column: 1 / 2;
+  }
+  
+  .content{
+  grid-column: 1 / 2;
+  grid-template-columns: repeat(2, 1fr);
+  }
+  
+  }
+  
+  
+  /* LAPTOP / DESKTOP */
+  @media screen and (min-width: 1025px){
+  
+  .container{
+  grid-template-columns: 1fr 3fr;
+  }
+  
+  .content{
+  grid-template-columns: repeat(3, 1fr);
+  }
+  
+  }
